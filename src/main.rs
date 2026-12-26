@@ -124,5 +124,9 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     printer.print_total(&languages)?;
 
-    Ok(())
+    match printer.flush() {
+        // The reader has seen enough, as in `tokei | head`.
+        Err(e) if e.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        result => Ok(result?),
+    }
 }

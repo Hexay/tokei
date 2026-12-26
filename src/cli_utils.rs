@@ -483,6 +483,10 @@ impl<W: Write> Printer<W> {
         )
     }
 
+    pub fn flush(&mut self) -> io::Result<()> {
+        self.writer.flush()
+    }
+
     pub fn print_total(&mut self, languages: &tokei::Languages) -> io::Result<()> {
         let total = languages.total();
         self.print_row()?;
